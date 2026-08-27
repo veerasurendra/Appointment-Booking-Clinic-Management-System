@@ -1,0 +1,24 @@
+{
+  "info": {"name": "Clinic Management API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{access_token}}", "type": "string"}]},
+  "item": [
+    {"name": "Authentication", "item": [
+      {"name": "Login", "auth": {"type": "noauth"}, "event": [{"listen": "test", "script": {"exec": ["if (pm.response.code === 200) pm.environment.set('access_token', pm.response.json().access_token);"]}}], "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/x-www-form-urlencoded"}], "body": {"mode": "urlencoded", "urlencoded": [{"key": "username", "value": "admin@example.com"}, {"key": "password", "value": "Admin@123"}]}, "url": "{{base_url}}/auth/login"}},
+      {"name": "Current User", "request": {"method": "GET", "url": "{{base_url}}/auth/me"}}
+    ]},
+    {"name": "Doctors", "item": [
+      {"name": "List Doctors", "request": {"method": "GET", "url": "{{base_url}}/doctors?page=1&page_size=20"}},
+      {"name": "Create Doctor", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"full_name\": \"Dr. Asha Rao\",\n  \"specialization\": \"Cardiology\",\n  \"qualification\": \"MBBS, MD\",\n  \"phone_number\": \"9000000001\",\n  \"email\": \"asha@example.com\",\n  \"consultation_fee\": 800,\n  \"available_timings\": \"Mon-Fri 09:00-17:00\"\n}"}, "url": "{{base_url}}/doctors"}}
+    ]},
+    {"name": "Patients", "item": [
+      {"name": "Create Patient", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"full_name\": \"Ravi Kumar\",\n  \"age\": 35,\n  \"gender\": \"male\",\n  \"phone_number\": \"9000000002\",\n  \"address\": \"Hyderabad\",\n  \"blood_group\": \"O+\",\n  \"emergency_contact\": \"9000000003\"\n}"}, "url": "{{base_url}}/patients"}},
+      {"name": "List Patients", "request": {"method": "GET", "url": "{{base_url}}/patients?page=1&page_size=20"}}
+    ]},
+    {"name": "Appointments", "item": [
+      {"name": "Book Appointment", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"patient_id\": {{patient_id}},\n  \"doctor_id\": {{doctor_id}},\n  \"appointment_date\": \"2026-09-01\",\n  \"start_time\": \"10:00:00\",\n  \"end_time\": \"10:30:00\",\n  \"reason_for_visit\": \"Routine checkup\"\n}"}, "url": "{{base_url}}/appointments"}},
+      {"name": "List Appointments", "request": {"method": "GET", "url": "{{base_url}}/appointments?page=1&page_size=20"}},
+      {"name": "Export CSV", "request": {"method": "GET", "url": "{{base_url}}/appointments/export/csv"}}
+    ]},
+    {"name": "Reports", "item": [{"name": "Dashboard", "request": {"method": "GET", "url": "{{base_url}}/reports/dashboard"}}]}
+  ]
+}
